@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/welcome/","tags":["gardenEntry"],"dg-note-properties":{}}
+{"dg-home":true,"dg-publish":true,"permalink":"/welcome/","tags":["gardenEntry"],"dgPassFrontmatter":true,"dg-note-properties":{}}
 ---
 
 This is your new *vault*.
