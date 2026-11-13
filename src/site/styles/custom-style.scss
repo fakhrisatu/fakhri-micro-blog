@@ -10,4 +10,63 @@ body {
     //  h1 {
     //   color: black;
     //  }
+   .stream-timeline {
+     margin-top: 2.5rem;
+     border-left: 2px solid var(--background-modifier-border);
+     padding-left: 1.5rem;
+   }
+
+   .stream-item {
+     position: relative;
+     margin-bottom: 2.25rem;
+     padding-bottom: 1.5rem;
+     border-bottom: 1px dashed var(--background-modifier-border);
+
+   // Little timeline dot on the left border
+      &::before {
+        content: "";
+        position: absolute;
+        left: -1.85rem;
+        top: 0.35rem;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--text-muted);
+      }
+   }
+
+   .stream-meta {
+     font-size: 0.85rem;
+     color: var(--text-muted);
+     margin-bottom: 0.5rem;
+     display: flex;
+     gap: 0.6rem;
+     align-items: center;
+
+     .stream-date {
+       color: var(--text-muted);
+       text-decoration: none;
+       font-family: var(--font-monospace);
+       &:hover {
+         text-decoration: underline;
+       }
+     }
+
+     .stream-badge {
+       font-size: 0.7rem;
+       padding: 0.1rem 0.4rem;
+       border-radius: 4px;
+       background: var(--background-secondary);
+     }
+   }
+
+   .stream-post-title {
+     margin: 0.25rem 0 0 0;
+     font-size: 1.35rem;
+   }
+
+   .stream-micro-body {
+     p:first-child { margin-top: 0; }
+     p:last-child { margin-bottom: 0; }
+   }
 }

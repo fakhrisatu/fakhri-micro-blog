@@ -1,0 +1,28 @@
+<section class="stream-timeline">
+  {% for item in collections.timeline %}
+    <article class="stream-item stream-{{ item.data['dg-type']}}">
+      <header class="stream-meta">
+        <a href="{{ item.url }}" class="stream-date">
+          {{ item.data.created | date("yyyy-MM-dd HH:mm") if item.data.created else item.date.toISOString().slice(0, 10) }}
+        </a>
+          {% if item.data['dg-type'] == 'micro' %}
+            <span class="stream-badge">status</span>
+          {% endif %}
+      </header>
+
+      {% if item.data['dg-type'] == 'micro' %}
+        <!-- MICROBLOG: Render full content directly in the stream -->
+        <div class="stream-micro-body">
+          {{ item.templateContent | safe}}
+        </div>
+      {% else %}
+        <!-- FULL POST: Render only the linked title -->
+        <h2 class="stream-post-title">
+          <a class="internal-link" href="{{ item.url }}">
+            {{ item.data.title or item.flieSlug }} →
+          </a>
+        </h2>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>
