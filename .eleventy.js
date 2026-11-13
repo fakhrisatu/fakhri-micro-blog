@@ -901,7 +901,18 @@ module.exports = function(eleventyConfig) {
       singleTags: ["link"],
     },
   });
-  
+
+  const { DateTime } = require("luxon");
+
+  eleventyConfig.addFilter("date", function (dateVal, format = "yyyy-MM-dd HH:mm") {
+    if (!dateVal) return "";
+    // This handles bost JS Date objects and ISO strings from Obsidian frontmatter
+    const parsed = dateVal instanceof Date
+      ? DateTime.fromJSDate(dateVal)
+      : DateTime.fromISO(String(dateVal));
+    return parsed.isValid ? parsed.toFormat(format) : string(dateVal);
+  });
+
   // Custom timeline collection for microblogs
   eleventyConfig.addCollection("timeline", function (collectionApi) {
    return collectionApi
