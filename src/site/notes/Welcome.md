@@ -1,9 +1,5 @@
 ---
-{"dg-home":true,"dg-publish":true,"permalink":"/welcome/","tags":["gardenEntry"],"dgPassFrontmatter":true,"dg-note-properties":{}}
+{"dg-home":true,"dg-publish":true,"modified":"2026-11-14T12:05:53+08:00","permalink":"/welcome/","tags":["gardenEntry"],"dgPassFrontmatter":true,"dg-note-properties":{"modified":"2026-11-14T12:05:53+08:00"}}
 ---
 
-This is your new *vault*.
 
-Make a note of something, [[create a link\|create a link]], or try [the Importer](obsidian://show-plugin?id=obsidian-importer)!
-
-When you are ready, delete this note and make the vault your own.
