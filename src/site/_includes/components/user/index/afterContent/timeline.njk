@@ -1,28 +1,55 @@
-<section class="stream-timeline">
+<section class="stream-timeline" x-data="{ page: 1, perPage: 15, total: {{ collections.timeline.length }} }">
   {% for item in collections.timeline %}
-    <article class="stream-item stream-{{ item.data['dg-type']}}">
+    {% set isMicro = ('micro' in item.data.tags) or (item.data['dg-type'] == 'micro') %}
+    
+    <article 
+      class="stream-item {% if isMicro %}stream-micro{% else %}stream-post{% endif %}"
+      x-show="{{ loop.index0 }} >= (page - 1) * perPage && {{ loop.index0 }} < page * perPage"
+      x-transition.opacity
+    >
       <header class="stream-meta">
         <a href="{{ item.url }}" class="stream-date">
           {{ item.data.created | date("yyyy-MM-dd HH:mm") if item.data.created else item.date.toISOString().slice(0, 10) }}
         </a>
-          {% if item.data['dg-type'] == 'micro' %}
-            <span class="stream-badge">status</span>
-          {% endif %}
+        {% if isMicro %}
+          <span class="stream-badge">status</span>
+        {% endif %}
       </header>
 
-      {% if item.data['dg-type'] == 'micro' %}
-        <!-- MICROBLOG: Render full content directly in the stream -->
+      {% if isMicro %}
         <div class="stream-micro-body">
-          {{ item.templateContent | safe}}
+          {{ item.templateContent | safe }}
         </div>
       {% else %}
-        <!-- FULL POST: Render only the linked title -->
         <h2 class="stream-post-title">
           <a class="internal-link" href="{{ item.url }}">
-            {{ item.data.title or item.flieSlug }} →
+            {{ item.data.title or item.fileSlug }} →
           </a>
         </h2>
       {% endif %}
     </article>
   {% endfor %}
+
+  <!-- Pagination Controls -->
+  <nav class="stream-pagination" x-show="total > perPage">
+    <button 
+      class="stream-page-btn" 
+      @click="page--; window.scrollTo({ top: 0, behavior: 'smooth' })" 
+      :disabled="page <= 1"
+    >
+      ← Newer
+    </button>
+    
+    <span class="stream-page-info">
+      Page <span x-text="page"></span> of <span x-text="Math.ceil(total / perPage)"></span>
+    </span>
+    
+    <button 
+      class="stream-page-btn" 
+      @click="page++; window.scrollTo({ top: 0, behavior: 'smooth' })" 
+      :disabled="page >= Math.ceil(total / perPage)"
+    >
+      Older →
+    </button>
+  </nav>
 </section>

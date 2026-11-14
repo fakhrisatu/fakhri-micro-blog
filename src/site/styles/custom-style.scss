@@ -69,4 +69,9 @@ body {
      p:first-child { margin-top: 0; }
      p:last-child { margin-bottom: 0; }
    }
+
+   // Hide any folder that contains no visible note links in the filetree
+   .filetree-sidebar .folder:not(:has(.notelink)) {
+     display: none !important;
+   }
 }
