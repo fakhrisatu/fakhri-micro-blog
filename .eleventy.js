@@ -902,35 +902,6 @@ module.exports = function(eleventyConfig) {
     },
   });
 
-  const { DateTime } = require("luxon");
-
-  eleventyConfig.addFilter("date", function (dateVal, format = "yyyy-MM-dd HH:mm") {
-    if (!dateVal) return "";
-    // This handles bost JS Date objects and ISO strings from Obsidian frontmatter
-    const parsed = dateVal instanceof Date
-      ? DateTime.fromJSDate(dateVal)
-      : DateTime.fromISO(String(dateVal));
-    return parsed.isValid ? parsed.toFormat(format) : string(dateVal);
-  });
-
-  // Custom timeline collection for microblogs
-  eleventyConfig.addCollection("timeline", function (collectionApi) {
-   return collectionApi
-    .getFilteredByTag("note")
-    .filter((item) => {
-        // Exclude the homepage itself and any notes without a dg-type
-        return (
-        !item.data["dg-home"] &&
-        (item.data["dg-type"] === "micro" || item.data["dg-type"] === "post")
-        );
-      })
-    .sort((a, b) => {
-        const dateA = new Date(a.data.created || a.date);
-        const dateB = new Date(b.data.created || b.date);
-        return dateB - dateA; // Newest first
-      });
-   });
-  
   pluginLoader.applyEleventyHooks(eleventyConfig);
 
   userEleventySetup(eleventyConfig);
