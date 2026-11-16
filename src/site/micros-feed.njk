@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
     <description>Short notes and status updates</description>
     <atom:link href="https://www.untuknanti.com/micros-feed.xml" rel="self" type="application/rss+xml" />
     {%- for item in collections.timeline.slice(0, 20) %}
-      {%- set isMicro = ('micro' in item.data.tags) or (item.data['dg-type'] == 'micro' %}
+      {%- set isMicro = (item.data.tags and ('micro' in item.data.tags)) or (item.data['dg-type'] == 'micro') %}
       {%- if isMicro %}
       <item>
           <title>{{ item.data.created or item.fileSlug }}</title>
