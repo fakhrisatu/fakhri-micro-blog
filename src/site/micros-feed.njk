@@ -1,0 +1,25 @@
+---
+permalink: /micros-feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>My Microblog</title>
+    <link>https://www.untuknanti.com</link>
+    <description>Short notes and status updates</description>
+    <atom:link href="https://www.untuknanti.com/micros-feed.xml" rel="self" type="application/rss+xml" />
+    {%- for item in collections.timeline.slice(0, 20) %}
+      {%- set isMicro = ('micro' in item.data.tags) or (item.data['dg-type'] == 'micro' %}
+      {%- if isMicro %}
+      <item>
+          <title>{{ item.data.created or item.fileSlug }}</title>
+          <link>https://www.untuknanti.com{{ item.url }}</link>
+          <guid isPermaLink="true">https://www.untuknanti.com{{ item.url }}</guid>
+          <pubDate>{{ item.date.toUTCString() }}</pubDate>
+          <description>{{ item.templateContent | striptags | trim }}</description>
+      </item>
+      {%- endif %}
+    {%- endfor %}
+  </channel>
+</rss>
