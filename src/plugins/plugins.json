@@ -47,7 +47,7 @@
         "toggleFileTree": true,
         "toggleSidebar": true,
         "buttonPosition": "corners",
-        "sidebarPosition": "content",
+        "sidebarPosition": "edge",
         "remember": true
       }
     },
