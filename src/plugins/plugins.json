@@ -42,7 +42,14 @@
         "src/plugins/sidebar-controls/templates/footer.njk",
         "src/plugins/sidebar-controls/templates/head.njk"
       ],
-      "order": 70
+      "order": 70,
+      "settings": {
+        "toggleFileTree": true,
+        "toggleSidebar": true,
+        "buttonPosition": "corners",
+        "sidebarPosition": "content",
+        "remember": true
+      }
     },
     "image-lightbox": {
       "repo": "oleeskild/garden-plugin-image-lightbox",
