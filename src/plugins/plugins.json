@@ -24,7 +24,8 @@
         "showButton": true,
         "themeModes": "auto",
         "buttonLabel": "Ganti mode terang/gelap"
-      }
+      },
+      "order": 60
     },
     "sidebar-controls": {
       "repo": "oleeskild/garden-plugin-sidebar-controls",
@@ -40,7 +41,8 @@
         "src/plugins/sidebar-controls/templates/floating.njk",
         "src/plugins/sidebar-controls/templates/footer.njk",
         "src/plugins/sidebar-controls/templates/head.njk"
-      ]
+      ],
+      "order": 80
     },
     "image-lightbox": {
       "repo": "oleeskild/garden-plugin-image-lightbox",
@@ -53,7 +55,23 @@
         "src/plugins/image-lightbox/garden-plugin.json",
         "src/plugins/image-lightbox/styles/lightbox.scss",
         "src/plugins/image-lightbox/templates/lightbox.njk"
-      ]
+      ],
+      "order": 70
+    },
+    "dg-filetree": {
+      "order": 10
+    },
+    "dg-link-preview": {
+      "order": 20
+    },
+    "dg-math": {
+      "order": 30
+    },
+    "dg-search": {
+      "order": 40
+    },
+    "dg-timestamps": {
+      "order": 50
     }
   }
 }
