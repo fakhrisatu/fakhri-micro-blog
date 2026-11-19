@@ -94,4 +94,18 @@ body {
        font-style: italic;
        line-height: 1.4;
    }
+
+   &.theme-dark,
+   html.theme-dark & {
+       .content svg:not([class*="lucide"]):not(.svg-icon),
+       .stream-timeline svg:not([class*="lucide"]):not(.svg-icon) {
+           filter: invert(93%) hue-rotate(180deg);
+       }
+
+       .callout-icon svg,
+       .copy-code-button svg,
+       button svg {
+           filter: none;
+       }
+   }
 }
