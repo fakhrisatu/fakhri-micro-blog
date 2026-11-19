@@ -42,7 +42,7 @@
         "src/plugins/sidebar-controls/templates/footer.njk",
         "src/plugins/sidebar-controls/templates/head.njk"
       ],
-      "order": 80
+      "order": 70
     },
     "image-lightbox": {
       "repo": "oleeskild/garden-plugin-image-lightbox",
@@ -56,7 +56,7 @@
         "src/plugins/image-lightbox/styles/lightbox.scss",
         "src/plugins/image-lightbox/templates/lightbox.njk"
       ],
-      "order": 70
+      "order": 80
     },
     "dg-filetree": {
       "order": 10
