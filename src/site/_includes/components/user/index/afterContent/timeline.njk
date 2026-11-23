@@ -1,8 +1,8 @@
 <section class="stream-timeline" x-data="{ page: 1, perPage: 15, total: {{ collections.timeline.length }} }">
   {% for item in collections.timeline %}
     {% set isMicro = ('micro' in item.data.tags) or (item.data['dg-type'] == 'micro') %}
-    
-    <article 
+
+    <article
       class="stream-item {% if isMicro %}stream-micro{% else %}stream-post{% endif %}"
       x-show="{{ loop.index0 }} >= (page - 1) * perPage && {{ loop.index0 }} < page * perPage"
       x-transition.opacity
@@ -18,7 +18,7 @@
 
       {% if isMicro %}
         <div class="stream-micro-body">
-          {{ item.templateContent | safe }}
+            {{ item.templateContent | hideDataview | taggify | link | safe }}
         </div>
       {% else %}
         <h2 class="stream-post-title">
@@ -32,21 +32,21 @@
 
   <!-- Pagination Controls -->
   <nav class="stream-pagination" x-show="total > perPage">
-    <button 
-      class="stream-page-btn" 
-      @click="page--; window.scrollTo({ top: 0, behavior: 'smooth' })" 
+    <button
+      class="stream-page-btn"
+      @click="page--; window.scrollTo({ top: 0, behavior: 'smooth' })"
       :disabled="page <= 1"
     >
       ← Newer
     </button>
-    
+
     <span class="stream-page-info">
       Page <span x-text="page"></span> of <span x-text="Math.ceil(total / perPage)"></span>
     </span>
-    
-    <button 
-      class="stream-page-btn" 
-      @click="page++; window.scrollTo({ top: 0, behavior: 'smooth' })" 
+
+    <button
+      class="stream-page-btn"
+      @click="page++; window.scrollTo({ top: 0, behavior: 'smooth' })"
       :disabled="page >= Math.ceil(total / perPage)"
     >
       Older →

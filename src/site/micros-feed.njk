@@ -25,7 +25,7 @@ eleventyExcludeFromCollections: true
         <link>https://www.untuknanti.com{{ item.url }}</link>
         <guid isPermaLink="true">https://www.untuknanti.com{{ item.url }}</guid>
         <pubDate>{{ item.date.toUTCString() }}</pubDate>
-        <description>{{ item.templateContent | striptags | trim }}</description>
+        <description>{{ item.templateContent | hideDataview | taggify | link | striptags | trim }}</description>
       </item>
     {%- endfor %}
   </channel>
