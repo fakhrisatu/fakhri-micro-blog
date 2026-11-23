@@ -78,7 +78,15 @@
       "order": 40
     },
     "dg-timestamps": {
-      "order": 50
+      "order": 50,
+      "settings": {
+        "showCreated": true,
+        "showUpdated": true,
+        "position": "top",
+        "showOnHome": false,
+        "timestampFormat": "MMM dd, yyyy h:mm a",
+        "dateFormat": "MMM dd, yyyy"
+      }
     }
   }
 }
