@@ -9,7 +9,7 @@
     >
       <header class="stream-meta">
         <a href="{{ item.url }}" class="stream-date">
-          {{ item.data.created | date("yyyy-MM-dd HH:mm") if item.data.created else item.date.toISOString().slice(0, 10) }}
+          {{ item.data.created | date("cccc, d MMMM yyyy HH:mm") if item.data.created else item.date.toISOString().slice(0, 10) }}
         </a>
         {% if isMicro %}
           <span class="stream-badge">status</span>

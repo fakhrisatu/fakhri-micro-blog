@@ -48,13 +48,15 @@ function userEleventySetup(eleventyConfig) {
   // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
   // Feel free to add any plugin you want here instead of /.eleventy.js
   // 1. Custom Luxon date filter
-    eleventyConfig.addFilter("date", function (dateVal, format = "yyyy-MM-dd HH:mm") {
+    eleventyConfig.addFilter("date", function (dateVal, format = "cccc, d MMMM yyyy HH:mm") {
       if (!dateVal) return "";
       const parsed = dateVal instanceof Date
-        ? DateTime.fromJSDate(dateVal)
-        : DateTime.fromISO(String(dateVal));
+        ? DateTime.fromJSDate(dateVal, {zone: "Asia/Makassar"})
+        : DateTime.fromISO(String(dateVal), {zone: "Asia/Makassar"});
 
-      return parsed.isValid ? parsed.toFormat(format) : String(dateVal);
+      return parsed.isValid
+        ? parsed.setLocale("id").toFormat(format)
+        : String(dateVal);
     });
 
     // 2. Custom mixed microblog + full post timeline collection
