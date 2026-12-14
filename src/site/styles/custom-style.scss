@@ -1,3 +1,4 @@
+@import url('[https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap)');
 body {
     /***
       ADD YOUR CUSTOM STYLING HERE. (INSIDE THE body {...} section.)
@@ -106,6 +107,28 @@ body {
        .copy-code-button svg,
        button svg {
            filter: none;
+       }
+   }
+
+   //Arabic words inside Indonesian sentences
+   .arabic-text {
+       font-family: "Scheherazade New", serif;
+       font-size:1.25em;
+       line-height:1.8;
+   }
+
+   .arabic-block {
+       font-family: "Scheherazade New", serif;
+       direction: rtl;
+       text-align: right;
+       font-size: 1.55em;
+       line-height: 2.2;
+       margin: 1.25rem 0;
+
+       // Stops the font size from being enlarged twice
+       .arabic-text {
+           font-size: inherit;
+           line-height: inherit;
        }
    }
 }

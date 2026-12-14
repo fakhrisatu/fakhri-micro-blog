@@ -98,6 +98,39 @@ function userEleventySetup(eleventyConfig) {
           return `<figure class="image-captions-figure">${cleanedSvg}<figcaption class="image-captions-caption">${cleanCaption}</figcaption></figure>`;
 
         })
+
+    //4. Wrap Arabic text in spans, and right-align all-Arabic paragraphs
+        eleventyConfig.addTransform("arabicTypography", function (content, outputPath) {
+          if (!outputPath || !outputPath.endsWith(".html")) return content;
+
+          const AR = "\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF";
+          const hasArabic = new RegExp(`[${AR}]`);
+          // A run starts and ends with an Arabic character and may contain spaces in between
+          const arabicRun = new RegExp(`[${AR}](?:[${AR}\\s\\u200C\\u200D]*[${AR}])?`, "g");
+          // Leave untouched: head, svg, script, style, code, pre , and textarea blocks, plus every HTML tags
+          const skipTags = ["head", "svg", "script", "style", "code", "pre", "textarea"].join("|");
+          const skip = new RegExp(`(<(${skipTags})\\b[\\s\\S]*?</\\2>|<[^>]+>)`, "gi");
+
+          let out = "";
+          let last = 0;
+          for (const m of content.matchAll(skip)) {
+            const text = content.slice(last, m.index);
+            out += hasArabic.test(text)
+              ? text.replace(arabicRun, '<span class="arabic-text" lang="ar" dir="rtl">$&</span>')
+              : text;
+            out += m[0];
+            last = m.index + m[0].length;
+          }
+          out += content.slice(last);
+
+          // A paragraph with Arabic and no latin letters becomes a right aligned block
+          return out.replace(/<p>([\s\S]*?)<\/p>/gi, (match, inner) => {
+            const plain = inner.replace(/<[^>]+>/g, "").trim();
+            return hasArabic.test(plain) && !/[A-Za-z]/.test(plain)
+              ? `<p class="arabic-block" lang="ar" dir="rtl">${inner}</p>`
+              : match;
+          });
+        });
     });
 }
 exports.userMarkdownSetup = userMarkdownSetup;

@@ -1,9 +1,9 @@
 ---
-{"dg-publish":true,"dg-type":"post","dg-hide-in-filetree":false,"created":"2026-12-11T15:12:02.069+08:00","modified":"2026-12-13T06:03:00+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir","permalink":"/akidah/hukum-hari-raya-orang-kafir/","dgPassFrontmatter":true,"updated":"2026-12-13T06:03:00.227+08:00","dg-note-properties":{"created":"2026-12-12T07:16:31+08:00","modified":"2026-12-13T06:03:00+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir"}}
+{"dg-publish":true,"dg-type":"post","dg-hide-in-filetree":false,"created":"2026-12-11T15:12:02.069+08:00","modified":"2026-12-14T22:36:02+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir","permalink":"/akidah/hukum-hari-raya-orang-kafir/","dgPassFrontmatter":true,"updated":"2026-12-14T22:36:02.124+08:00","dg-note-properties":{"created":"2026-12-12T07:16:31+08:00","modified":"2026-12-14T22:36:02+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir"}}
 ---
 
 Berkata [[Ibnul Qayyim\|Ibnul Qayyim]] *rahimahullah*:
-> وأما التهنئة بشعائر الكفر المختصة بهم، فحرام بالاتفاق، مثل أن يهنئهم بأعيادهم، وصومهم فيقول: عيد مبارك عليك، أو تهنأ بهذا العيد، ونحوه، فهذا إن سلم قائله من الكفر، فهو من المحرمات
+>وأما التهنئة بشعائر الكفر المختصة بهم، فحرام بالاتفاق، مثل أن يهنئهم بأعيادهم، وصومهم فيقول: عيد مبارك عليك، أو تهنأ بهذا العيد، ونحوه، فهذا إن سلم قائله من الكفر، فهو من المحرمات
 > "Adapun mengucapkan selamat untuk syiar-syiar kekufuran yang khusus dari mereka, maka hukumnya haram sesuai kesepakatan ulama. Seperti mengucapkan selamat untuk hari raya mereka dan puasa mereka. Maka orang mengatakan: Semoga hari raya ini diberkahi, atau selamat hari raya ini, dan semacamnya; meskipun selamat dari status kafir, tapi ini termasuk yang diharamkan"[^4]
 
 [[Al-Hatthob\|Al-Hatthob]] Al-Maliky meriwayatkan dari [[Al-Bulqiniy\|Al-Bulqiniy]], seorang ulama bermadzhab syafi'iy:
