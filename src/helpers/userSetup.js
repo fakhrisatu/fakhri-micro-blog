@@ -60,44 +60,45 @@ function userEleventySetup(eleventyConfig) {
     });
 
     // 2. Custom mixed microblog + full post timeline collection
-    eleventyConfig.addCollection("timeline", function (collectionApi) {
-      return collectionApi
-        .getFilteredByTag("note")
-        .filter((item) => {
-          const tags = item.data.tags || [];
-          const dgType = item.data["dg-type"] || item.data.type;
-          const isMicro = tags.includes("micro") || dgType === "micro";
-          const isPost = tags.includes("post") || dgType === "post";
-          return !item.data["dg-home"] && (isMicro || isPost);
-        })
-        .sort((a, b) => {
-          const dateA = new Date(a.data.created || a.date);
-          const dateB = new Date(b.data.created || b.date);
-          return dateB - dateA;
-        });
+  eleventyConfig.addCollection("timeline", function (collectionApi) {
+    return collectionApi
+      .getFilteredByTag("note")
+      .filter((item) => {
+        const tags = item.data.tags || [];
+        const dgType = item.data["dg-type"] || item.data.type;
+        const isMicro = tags.includes("micro") || dgType === "micro";
+        const isPost = tags.includes("post") || dgType === "post";
+        return !item.data["dg-home"] && (isMicro || isPost);
       })
+      .sort((a, b) => {
+        const dateA = new Date(a.data.created || a.date);
+        const dateB = new Date(b.data.created || b.date);
+        return dateB - dateA;
+      });
+  });
 
     //3. Rescue captions on inlined SVGs where Digital Garden put the caption into width"
-      eleventyConfig.addTransform("svgCaptions", function (content, outputPath) {
-        if (!outputPath || !outputPath.endsWith(".html")) return content;
+  eleventyConfig.addTransform("svgCaptions", function (content, outputPath) {
+    if (!outputPath || !outputPath.endsWith(".html")) return content;
 
-        return content.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) => {
-          const widthMatch = svgBlock.match(/\bwidth="([^"]+)"/i);
-          if (!widthMatch) return svgBlock;
+    return content.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) => {
+      const widthMatch = svgBlock.match(/\bwidth="([^"]+)"/i);
+      if (!widthMatch) return svgBlock;
 
-          const rawWidth = widthMatch[1].trim();
-          // If width is a valid numeric/CSS dimension, leave it alone
-          if (/^\d+(\.\d+)?(px|mm|cm|in|pt|pc|em|rem|%)?$/i.test(rawWidth)) {
-            return svgBlock;
-          }
+      const rawWidth = widthMatch[1].trim();
+      // If width is a valid numeric/CSS dimension, leave it alone
+      if (/^\d+(\.\d+)?(px|mm|cm|in|pt|pc|em|rem|%)?$/i.test(rawWidth)) {
+        return svgBlock;
+      }
 
-          // Otherwise, Digital Garden put the caption text itu width
-          const cleanCaption = rawWidth.replace(/\|\d+(x\d+)?$/, "").trim();
-          const cleanedSvg = svgBlock.replace(/\s*\bwidth="[^"]+"/i, "");
+      // Otherwise, Digital Garden put the caption text itu width
+      const cleanCaption = rawWidth.replace(/\|\d+(x\d+)?$/, "").trim();
+      const cleanedSvg = svgBlock.replace(/\s*\bwidth="[^"]+"/i, "");
 
-          return `<figure class="image-captions-figure">${cleanedSvg}<figcaption class="image-captions-caption">${cleanCaption}</figcaption></figure>`;
+      return `<figure class="image-captions-figure">${cleanedSvg}<figcaption class="image-captions-caption">${cleanCaption}</figcaption></figure>`;
 
-        })
+    });
+  });
 
     //4. Wrap Arabic text in spans, and right-align all-Arabic paragraphs
         eleventyConfig.addTransform("arabicTypography", function (content, outputPath) {
@@ -131,7 +132,6 @@ function userEleventySetup(eleventyConfig) {
               : match;
           });
         });
-    });
 }
 exports.userMarkdownSetup = userMarkdownSetup;
 exports.userEleventySetup = userEleventySetup;
