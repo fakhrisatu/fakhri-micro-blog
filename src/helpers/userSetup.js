@@ -106,32 +106,47 @@ function userEleventySetup(eleventyConfig) {
 
           const AR = "\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF";
           const hasArabic = new RegExp(`[${AR}]`);
-          // A run starts and ends with an Arabic character and may contain spaces in between
-          const arabicRun = new RegExp(`[${AR}](?:[${AR}\\s\\u200C\\u200D]*[${AR}])?`, "g");
-          // Leave untouched: head, svg, script, style, code, pre , and textarea blocks, plus every HTML tags
+          const ENTITY = "&(?:quot|apos|laquo|raquo|ldquo|rdquo|lsquo|rsquo|ndash|mdash|hellip|nbsp|#\\d+|#x[\\da-fA-F]+);";
+          const PUNCT = `[.,:;!?"'()\\[\\]{}/0-9\\u2013\\u2014\\u00AB\\u00BB\\u201C\\u201D\\2018\\u2019-]`
+
+          //  Step 1: Mark all-Arabic pargraph first (strip both HTML tags and HTML entities before checking for latin letters)
+          const withBlocks = content.replace(/<p>([\s\S]*?)<\/p>/gi, (match, inner) => {
+            const plain = inner
+              .replace(/<[^>]+>/g, "")
+              .replace(/&(?:#\d+|#x[\da-fA-F]+|[a-zA-z]+);/g, "")
+              .trim();
+            return hasArabic.test(plain) && !/[A-Za-z]/.test(plain)
+              ? `<p class="arabic-block" lang="ar" dir="rtl">${inner}</p>`
+              : match;
+          });
+
+          // Step 2: Wrap inline Arabic runs inside mixed paragraphs (allowing punctuation & entities between Arabic words)
+          const arabicRun = new RegExp(
+            `[${AR}](?:(?:[${AR}\\s\\u200C\\u200D]|${PUNCT}|${ENTITY})*[${AR}])?`,
+            "g"
+          );
+
+          // Skip already-marked arabic-block paragraphs, special tags,and all HTML tags
           const skipTags = ["head", "svg", "script", "style", "code", "pre", "textarea"].join("|");
-          const skip = new RegExp(`(<(${skipTags})\\b[\\s\\S]*?</\\2>|<[^>]+>)`, "gi");
+          const skip = new RegExp(
+            `(<p class="arabic-block"[^>]*>[\\s\\S]*?</p>|<(${skipTags})\\b[\\s\\S]*?</\\2>|<[^>]+>)`,
+            "gi"
+          );
 
           let out = "";
           let last = 0;
-          for (const m of content.matchAll(skip)) {
-            const text = content.slice(last, m.index);
+          for (const m of withBlocks.matchAll(skip)) {
+            const text = withBlocks.slice(last, m.index);
             out += hasArabic.test(text)
               ? text.replace(arabicRun, '<span class="arabic-text" lang="ar" dir="rtl">$&</span>')
               : text;
             out += m[0];
             last = m.index + m[0].length;
           }
-          out += content.slice(last);
+          out += withBlocks.slice(last);
 
-          // A paragraph with Arabic and no latin letters becomes a right aligned block
-          return out.replace(/<p>([\s\S]*?)<\/p>/gi, (match, inner) => {
-            const plain = inner.replace(/<[^>]+>/g, "").trim();
-            return hasArabic.test(plain) && !/[A-Za-z]/.test(plain)
-              ? `<p class="arabic-block" lang="ar" dir="rtl">${inner}</p>`
-              : match;
-          });
-        });
+          return out;
+      });
 }
 exports.userMarkdownSetup = userMarkdownSetup;
 exports.userEleventySetup = userEleventySetup;
