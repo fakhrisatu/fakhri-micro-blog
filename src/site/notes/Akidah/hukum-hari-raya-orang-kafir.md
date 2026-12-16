@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-type":"post","dg-hide-in-filetree":false,"created":"2026-12-11T15:12:02.069+08:00","modified":"2026-12-14T22:36:02+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir","permalink":"/akidah/hukum-hari-raya-orang-kafir/","dgPassFrontmatter":true,"updated":"2026-12-14T22:36:02.124+08:00","dg-note-properties":{"created":"2026-12-12T07:16:31+08:00","modified":"2026-12-14T22:36:02+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir"}}
+{"dg-publish":true,"dg-type":"post","dg-hide-in-filetree":false,"created":"2026-12-11T15:12:02.069+08:00","modified":"2026-12-16T14:39:31+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir","tags":["akidah","hariraya"],"permalink":"/akidah/hukum-hari-raya-orang-kafir/","dgPassFrontmatter":true,"updated":"2026-12-16T14:39:31.382+08:00","dg-note-properties":{"created":"2026-12-12T07:16:31+08:00","modified":"2026-12-16T14:39:31+08:00","title":"Hukum Mengucapkan Selamat Hari Raya Orang Kafir","tags":["akidah","hariraya"]}}
 ---
 
 Berkata [[Ibnul Qayyim\|Ibnul Qayyim]] *rahimahullah*:
